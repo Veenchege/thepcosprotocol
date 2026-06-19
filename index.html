@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<script defer src="/_vercel/insights/script.js"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCOS Root Cause Assessment | Discover Your Type</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* Warm feminine palette */
+  --bg1:#FBF3EE;
+  --bg2:#F5E8E2;
+  --plum:#3D1F3A;
+  --plum-mid:#5C3558;
+  --rose:#C17B8A;
+  --rose-deep:#A05A6A;
+  --terracotta:#C4724A;
+  --gold:#C49A45;
+  --sage:#8FAB7E;
+  --blush:#F5DDE3;
+  --text:#35202E;
+  --muted:#9A808A;
+  --glass:rgba(255,250,248,0.80);
+  --shadow:0 12px 40px rgba(61,31,58,.10);
+
+  /* Type palettes - all warm */
+  --ir-col:#C4724A; --ir-bg:#FCE9DE;
+  --inf-col:#7A9A5E; --inf-bg:#EEF5E8;
+  --adr-col:#C17B8A; --adr-bg:#F9EEF2;
+  --pp-col:#9B7BB5;  --pp-bg:#F3EEF9;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(150deg,var(--bg1) 0%,var(--bg2) 100%);
+  min-height:100vh;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.glow{
+  position:fixed;top:-160px;right:-160px;width:480px;height:480px;
+  background:radial-gradient(circle,rgba(193,123,138,.28) 0%,transparent 70%);
+  filter:blur(55px);pointer-events:none;z-index:0;
+}
+.glow2{
+  position:fixed;bottom:-180px;left:-130px;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(196,154,69,.18) 0%,transparent 70%);
+  filter:blur(60px);pointer-events:none;z-index:0;
+}
+
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px;position:relative;z-index:2;}
+
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,245,242,.6);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:32px 28px;
+  margin-top:24px;
+  animation:rise .5s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:8px;padding:16px 0 0;}
+.brand-dot{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--terracotta));
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;
+}
+.brand-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--plum);}
+
+/* Landing */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--rose);text-transform:uppercase;margin-bottom:12px;display:block;}
+.landing h1{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,38px);color:var(--plum);line-height:1.2;font-weight:700;margin-bottom:14px;}
+.landing h1 em{font-style:italic;color:var(--rose);}
+.landing .sub{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:22px;}
+
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;}
+.stat-box{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:14px 12px;text-align:center;}
+.stat-box .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--plum);display:block;}
+.stat-box .lbl{font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px;}
+
+.trust-strip{display:flex;flex-wrap:wrap;gap:10px 20px;padding:14px 0;border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);margin-bottom:24px;}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:500;}
+.trust-item .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex-shrink:0;}
+
+.form-row{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.form-row input{
+  padding:14px 16px;border:1.5px solid rgba(0,0,0,.1);border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:15px;
+  background:rgba(255,255,255,.8);color:var(--plum);
+  transition:border-color .2s;outline:none;
+}
+.form-row input:focus{border-color:var(--rose);}
+.form-row input::placeholder{color:#bba8ae;}
+
+.btn-primary{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--plum) 0%,var(--plum-mid) 100%);
+  color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:16px;font-weight:600;
+  cursor:pointer;transition:transform .2s,box-shadow .2s;letter-spacing:.2px;
+}
+.btn-primary:hover{transform:scale(1.015);box-shadow:0 6px 24px rgba(61,31,58,.3);}
+.btn-primary:active{transform:scale(0.99);}
+.disclaimer{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5;}
+
+/* Quiz */
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.q-count{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.5px;}
+.progress-track{flex:1;height:6px;background:rgba(0,0,0,.08);border-radius:20px;overflow:hidden;margin:0 14px;}
+.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s ease;}
+
+.q-text{font-family:'Playfair Display',serif;font-size:clamp(18px,3.5vw,24px);color:var(--plum);line-height:1.35;font-weight:600;margin-bottom:8px;}
+.q-sub{font-size:13px;color:var(--muted);margin-bottom:22px;}
+.multi-hint{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--rose);opacity:.8;margin-bottom:10px;}
+
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:15px 16px;
+  background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(255,245,242,.7);
+  border-radius:14px;cursor:pointer;
+  font-size:14px;line-height:1.5;color:var(--text);
+  transition:all .22s ease;position:relative;overflow:hidden;
+}
+.option::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--rose);transform:scaleY(0);
+  transition:transform .22s ease;border-radius:3px 0 0 3px;
+}
+.option:hover{background:#fff;border-color:rgba(193,123,138,.3);transform:translateX(3px);}
+.option:hover::before{transform:scaleY(1);}
+.option.selected{background:rgba(193,123,138,.07);border-color:var(--rose);transform:translateX(3px);}
+.option.selected::before{transform:scaleY(1);}
+
+.opt-text{flex:1;}
+.opt-check{
+  width:22px;height:22px;border-radius:6px;
+  border:2px solid rgba(0,0,0,.15);
+  flex-shrink:0;margin-top:1px;
+  transition:all .2s;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:#fff;
+}
+.option.selected .opt-check{background:var(--rose);border-color:var(--rose);}
+
+.btn-continue{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--plum),var(--plum-mid));
+  color:#fff;border:none;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:16px;font-weight:600;
+  cursor:pointer;margin-top:14px;
+  transition:opacity .25s,transform .25s;
+  opacity:0;transform:translateY(6px);pointer-events:none;
+}
+.btn-continue.visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+.btn-continue:hover{box-shadow:0 6px 20px rgba(61,31,58,.3);}
+
+/* Analysis */
+.analysis-wrap{text-align:center;padding:40px 28px;}
+.analysis-wrap .icon{font-size:48px;margin-bottom:20px;display:block;}
+.analysis-wrap h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--plum);margin-bottom:10px;}
+.analysis-wrap p{font-size:14px;color:var(--muted);line-height:1.6;}
+.dots-row{display:flex;justify-content:center;gap:8px;margin-top:24px;}
+.pdot{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.1);animation:pdotpulse 1.4s ease-in-out infinite;}
+.pdot:nth-child(2){animation-delay:.2s;}.pdot:nth-child(3){animation-delay:.4s;}
+@keyframes pdotpulse{0%,80%,100%{background:rgba(0,0,0,.1);}40%{background:var(--rose);}}
+.scan-list{margin-top:22px;text-align:left;display:flex;flex-direction:column;gap:8px;}
+.scan-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);padding:10px 14px;background:rgba(255,255,255,.5);border-radius:10px;opacity:0;animation:fadeup .4s ease forwards;}
+.scan-item:nth-child(1){animation-delay:.7s;}.scan-item:nth-child(2){animation-delay:1.3s;}.scan-item:nth-child(3){animation-delay:1.9s;}
+@keyframes fadeup{to{opacity:1;}}
+
+/* Result banner */
+.result-banner{border-radius:20px 20px 0 0;padding:28px 28px 24px;margin-top:24px;position:relative;overflow:hidden;}
+.result-banner::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%;}
+.type-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px;background:rgba(255,255,255,.22);color:rgba(255,255,255,.95);}
+.result-banner h1{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);color:#fff;font-weight:700;line-height:1.2;margin-bottom:8px;}
+.result-banner .prevalence{font-size:13px;color:rgba(255,255,255,.78);}
+
+.ir-banner{background:linear-gradient(135deg,#C4724A,#9E5530);}
+.inf-banner{background:linear-gradient(135deg,#7A9A5E,#577240);}
+.adr-banner{background:linear-gradient(135deg,#C17B8A,#9A5A6E);}
+.pp-banner{background:linear-gradient(135deg,#9B7BB5,#725594);}
+
+.result-body{background:rgba(255,250,248,.90);backdrop-filter:blur(20px);border:1px solid rgba(255,245,242,.6);border-radius:0 0 20px 20px;border-top:none;overflow:hidden;box-shadow:var(--shadow);}
+.result-section{padding:22px 24px;border-bottom:1px solid rgba(0,0,0,.05);}
+.result-section:last-child{border-bottom:none;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;color:var(--muted);}
+
+.headline{font-family:'Playfair Display',serif;font-size:clamp(17px,3vw,22px);font-style:italic;color:var(--plum);line-height:1.35;margin-bottom:12px;}
+.science-text{font-size:15px;line-height:1.7;color:var(--text);}
+
+.mistakes-list,.steps-list-result{display:flex;flex-direction:column;gap:10px;}
+.mistake-item{display:flex;gap:12px;padding:12px 14px;background:rgba(196,154,69,.07);border-radius:12px;border:1px solid rgba(196,154,69,.18);}
+.mistake-num{font-size:11px;font-weight:700;color:var(--gold);flex-shrink:0;width:18px;margin-top:1px;}
+.mistake-text{font-size:14px;line-height:1.55;color:var(--text);}
+
+.step-card{padding:16px;border-radius:14px;border:1.5px solid rgba(0,0,0,.06);background:rgba(255,255,255,.65);display:flex;gap:14px;}
+.step-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px;}
+.ir-sn{background:var(--ir-col);}.inf-sn{background:var(--inf-col);}.adr-sn{background:var(--adr-col);}.pp-sn{background:var(--pp-col);}
+.step-title{font-size:14px;font-weight:700;color:var(--plum);margin-bottom:5px;}
+.step-body{font-size:13px;line-height:1.65;color:var(--muted);}
+
+/* CTA section */
+.cta-section{background:var(--plum);border-radius:20px;padding:32px 26px;margin-top:14px;box-shadow:0 16px 48px rgba(61,31,58,.28);}
+
+.cta-hook{font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,26px);font-weight:700;color:#fff;line-height:1.3;margin-bottom:16px;}
+.cta-hook em{font-style:italic;color:var(--gold);}
+
+.cta-body{font-size:15px;line-height:1.7;color:rgba(255,255,255,.78);margin-bottom:24px;}
+.cta-body strong{color:#fff;}
+
+.consequence-box{background:rgba(255,255,255,.07);border-left:3px solid var(--rose);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:24px;}
+.consequence-box p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);font-style:italic;}
+
+.what-inside-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.protocol-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+.protocol-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:rgba(255,255,255,.85);line-height:1.5;}
+.check{color:var(--sage);font-size:14px;flex-shrink:0;margin-top:1px;font-weight:700;}
+
+.proof-box{display:flex;align-items:flex-start;gap:12px;padding:16px;background:rgba(255,255,255,.07);border-radius:12px;margin-bottom:20px;}
+.proof-stars{color:var(--gold);font-size:13px;flex-shrink:0;letter-spacing:1px;}
+.proof-inner .proof-quote{font-size:13px;color:rgba(255,255,255,.8);line-height:1.55;font-style:italic;margin-bottom:4px;}
+.proof-inner .proof-name{font-size:11px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.3px;}
+
+.urgency-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;background:rgba(196,154,69,.12);border:1px solid rgba(196,154,69,.28);border-radius:10px;margin-bottom:18px;}
+.urgency-box span{font-size:13px;color:var(--gold);font-weight:600;}
+
+.btn-cta{
+  width:100%;padding:20px;
+  background:linear-gradient(135deg,var(--rose) 0%,var(--terracotta) 100%);
+  color:#fff;border:none;border-radius:14px;
+  font-family:'Inter',sans-serif;
+  font-size:18px;font-weight:700;
+  cursor:pointer;transition:transform .2s,box-shadow .2s;
+  letter-spacing:.1px;line-height:1.2;
+  box-shadow:0 8px 28px rgba(193,123,138,.45);
+}
+.btn-cta:hover{transform:scale(1.018);box-shadow:0 10px 36px rgba(193,123,138,.55);}
+.btn-cta .cta-sub{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:3px;}
+
+.guarantee{text-align:center;font-size:12px;color:rgba(255,255,255,.38);margin-top:14px;line-height:1.6;}
+
+.btn-pdf{width:100%;padding:13px;border:1.5px solid rgba(255,255,255,.18);border-radius:12px;color:rgba(255,255,255,.6);background:transparent;font-size:14px;font-weight:500;cursor:pointer;margin-top:10px;transition:all .2s;font-family:'Inter',sans-serif;}
+.btn-pdf:hover{border-color:rgba(255,255,255,.38);color:#fff;}
+
+.hidden{display:none!important;}
+
+@media(max-width:480px){
+  .card{padding:22px 18px;}
+  .result-banner{padding:22px 18px 20px;}
+  .result-section{padding:18px;}
+  .cta-section{padding:24px 18px;}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="glow2"></div>
+<div class="wrap">
+
+  <!-- Brand strip -->
+  <div class="brand">
+    <div class="brand-dot">P</div>
+    <span class="brand-name">The PCOS Playbook</span>
+  </div>
+
+  <!-- ═══ SCREEN 1: LANDING ═══ -->
+  <div id="landingScreen" class="card landing">
+    <span class="eyebrow">Free 2-Minute Assessment</span>
+    <h1>Most women with PCOS are treating the <em>wrong type.</em></h1>
+    <p class="sub">There are four distinct PCOS root causes, each requiring a completely different approach. This assessment identifies yours and gives you a personalised 3-step reset plan, grounded in 2025 clinical research.</p>
+
+    <div class="stat-row">
+      <div class="stat-box"><span class="num">4</span><div class="lbl">distinct PCOS<br>root causes</div></div>
+      <div class="stat-box"><span class="num">8</span><div class="lbl">diagnostic<br>questions</div></div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item"><span class="dot"></span>Based on 2025 clinical research</div>
+      <div class="trust-item"><span class="dot"></span>2,000+ women assessed</div>
+      <div class="trust-item"><span class="dot"></span>Personalised to your body</div>
+    </div>
+
+    <div class="form-row">
+      <input id="nameInput" type="text" placeholder="Your first name" autocomplete="given-name"/>
+      <input id="emailInput" type="email" placeholder="Your email address" autocomplete="email"/>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">Discover My PCOS Type &rarr;</button>
+    <p class="disclaimer">Educational purposes only. Not medical advice. Unsubscribe at any time.</p>
+  </div>
+
+  <!-- ═══ SCREEN 2: QUIZ ═══ -->
+  <div id="quizScreen" class="card hidden">
+    <div class="q-meta">
+      <span class="q-count" id="qCount">1 / 8</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-sub" id="qSub"></div>
+    <div class="multi-hint">Select all that apply</div>
+    <div class="options" id="optionsBox"></div>
+    <button class="btn-continue" id="continueBtn" onclick="advanceQ()">Continue</button>
+  </div>
+
+  <!-- ═══ SCREEN 3: ANALYSIS ═══ -->
+  <div id="analysisScreen" class="card hidden">
+    <div class="analysis-wrap">
+      <span class="icon">🔬</span>
+      <h2>Analysing your hormone profile...</h2>
+      <p>Mapping your responses against the four PCOS root-cause patterns from 2025 clinical literature.</p>
+      <div class="dots-row">
+        <div class="pdot"></div><div class="pdot"></div><div class="pdot"></div>
+      </div>
+      <div class="scan-list">
+        <div class="scan-item"><span>🧬</span> Reviewing your metabolic signalling pattern</div>
+        <div class="scan-item"><span>⚡</span> Mapping adrenal and inflammatory markers</div>
+        <div class="scan-item"><span>📋</span> Generating your personalised reset plan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN 4: RESULT ═══ -->
+  <div id="resultScreen" class="hidden">
+
+    <div class="result-banner" id="resultBanner">
+      <div class="type-badge" id="resultBadge"></div>
+      <h1 id="resultTitle"></h1>
+      <div class="prevalence" id="resultPrevalence"></div>
+    </div>
+
+    <div class="result-body">
+      <div class="result-section">
+        <div class="section-label">What is actually happening in your body</div>
+        <div class="headline" id="resultHeadline"></div>
+        <div class="science-text" id="resultScience"></div>
+      </div>
+      <div class="result-section">
+        <div class="section-label">3 mistakes women with this type commonly make</div>
+        <div class="mistakes-list" id="resultMistakes"></div>
+      </div>
+      <div class="result-section">
+        <div class="section-label">Your 3-step type-specific reset</div>
+        <div class="steps-list-result" id="resultSteps"></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-hook" id="ctaHook"></div>
+      <div class="cta-body" id="ctaBody"></div>
+      <div class="consequence-box"><p id="ctaConsequence"></p></div>
+
+      <div class="what-inside-label">The PCOS Protocol gives you:</div>
+      <ul class="protocol-list" id="protocolList"></ul>
+
+      <div class="proof-box">
+        <div class="proof-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="proof-inner">
+          <div class="proof-quote" id="proofQuote"></div>
+          <div class="proof-name" id="proofName"></div>
+        </div>
+      </div>
+
+      <div class="urgency-box">
+        <span>&#9200;</span>
+        <span id="urgencyText"></span>
+      </div>
+
+      <button class="btn-cta" id="ctaBtn" onclick="goToProduct()">
+        <span id="ctaBtnText"></span>
+        <span class="cta-sub">Instant access. 30-day satisfaction guarantee.</span>
+      </button>
+
+      <button class="btn-pdf" onclick="downloadPDF()">&#8595; Save My Full Assessment Report (PDF)</button>
+
+      <p class="guarantee">Evidence-based, not opinion &nbsp;|&nbsp; Type-specific, not generic &nbsp;|&nbsp; Built on 67 clinical references</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ==========================================================
+   EMAIL LIST INTEGRATION
+   ----------------------------------------------------------
+   HOW TO CONNECT YOUR MAILING LIST:
+
+   OPTION A: ConvertKit (Kit) - RECOMMENDED for HTML files
+   ConvertKit allows direct browser API calls (no backend needed).
+   1. Go to app.kit.com > Forms > Create a Form
+   2. Under Form settings, copy your Form ID
+   3. Go to Settings > Developer and copy your API Key
+   4. Set provider to 'convertkit' and fill in the values below
+
+   OPTION B: MailerLite
+   Also supports direct browser API calls.
+   1. Go to MailerLite > Subscribers > Groups, create a group
+   2. Integrations > API > copy your API key and group ID
+   3. Set provider to 'mailerlite' and fill in the values below
+
+   OPTION C: Zapier / Make.com Webhook
+   Works with any ESP (including Mailchimp).
+   1. Create a Zap: Webhook > Add subscriber to Mailchimp/etc.
+   2. Copy the webhook URL into the webhook.url field below
+   3. Set provider to 'webhook'
+
+   NOTE ON AUTOMATED RESULT EMAILS:
+   Once connected, create an automation in your ESP triggered
+   by the 'pcos_type' custom field being set. Send each new
+   subscriber a type-specific welcome email showing their
+   root cause explanation and reset plan. This fulfils the
+   promise of results to their inbox.
+   ==========================================================*/
+const CFG = {
+  provider:   'mailerlite',
+  productUrl: 'https://beyondpcos.gumroad.com/l/ThePCOSProtocol',
+
+  mailerlite: {
+    api_key:  'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiMjVmMGU3NmEwOGJhZjYzMDdlMzE0OTk0OWNlZDFjMGM4NWQwMzk1Y2UyNTg1OWFmOWE2YzU5MWNkZGVlMGM1MGQxMzlmODk1NDI0MmUxNDgiLCJpYXQiOjE3ODExODAyODkuODI5NzE1LCJuYmYiOjE3ODExODAyODkuODI5NzE3LCJleHAiOjQ5MzY4NTM4ODkuODIzNDI1LCJzdWIiOiIyNDQzNzg3Iiwic2NvcGVzIjpbXX0.eoGcWH3JocHMl8IpVLzrwBwB0ZwkqlDR87ryyXW_HKPtP1DkbHDfZQqKfGQa7hJZ-tp8_TioOuwB-6e-q4NKlE2Q5YK9FL5cBYZCu5th6Z8Otk3-8JbNZhlcum0tTtP30YTDRWhzj6q_unJX1DwtEYuc4gRrb3krgJuBhFngxf-NNyogCAKDKbxaE53B1eruRVNG84HGafs0vrNfzegVDiR5v1WXcD-IOjmL0vNRPNg2IeM-2pdYlrd4ICkEAYqr9PzMQqVkRKAsd3JjLxq3CrBh0bxNZty-ceqX4HDvF3riloehY730AXowTPWbSnMLDZswsPoUKsFEeGqMYJlP9am5YvQTtjO3HlW40txr0i2WsbD0iI2Xii46MwFlNGcHGY37bFls8mcEwu5wDKIGy66wk4hVh-8_TSHCGItTbb74IIJoMeLEV51WEk0ntTqjt-jBtWLq7Sh4EA8F3jDQZtHCuM7Tdtza0ckEtFzPt-u1xY5QhtLqEnZ-TgLtn3vxcerXLLqKL2Bi9N6aTQTRaZzG4VFzlaHDqtvgmm6os2OUgcrbqpdBxgP5q3tAHEvhYb6oEZKxGXrMNuEy9deYieO272AQkPYzfqwpTKbeQkcjXoa9TDWQR5MIEJ0Q5XPcN-QvY9I0vqnPWcQ7AOGz8OUL7r0_qjBieL2urKjCMQY',
+    group_id: '189981559861806256',
+  },
+};
+
+async function subscribeToList(name, email, pcosType) {
+  if(CFG.provider === 'none') return;
+  try {
+    if(CFG.provider === 'convertkit') {
+      await fetch(
+        `https://api.convertkit.com/v3/forms/${CFG.convertkit.form_id}/subscribe`,
+        { method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ api_key: CFG.convertkit.api_key, first_name: name, email, fields:{ pcos_type: pcosType }}) }
+      );
+    } else if(CFG.provider === 'mailerlite') {
+      await fetch('https://connect.mailerlite.com/api/subscribers', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${CFG.mailerlite.api_key}`},
+        body: JSON.stringify({ email, first_name: name, fields:{ pcos_type: pcosType }, groups:[CFG.mailerlite.group_id] })
+      });
+    } else if(CFG.provider === 'webhook') {
+      await fetch(CFG.webhook.url, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name, email, pcos_type: pcosType })
+      });
+    }
+  } catch(e){ console.warn('Email subscription silent error:', e); }
+}
+
+/* ==========================================================
+   STATE
+   ==========================================================*/
+let userName='', userEmail='', qIndex=0;
+let scores={ IR:0, INF:0, ADR:0, PP:0 };
+const selectedMap = new Map();
+
+/* ==========================================================
+   QUESTIONS (8 diagnostic questions, multi-select friendly)
+   No em dashes. Each option: [text, {IR,INF,ADR,PP}]
+   ==========================================================*/
+const QUESTIONS = [
+  { q: "How would you describe your menstrual cycles over the last 6 months?",
+    sub: "Choose everything that fits your pattern",
+    opts: [
+      ["Missing or very irregular. I genuinely never know when my period will come.",              {IR:2,INF:1,ADR:1,PP:0}],
+      ["Long cycles (35 to 90+ days): somewhat predictable but always delayed.",                  {IR:3,INF:0,ADR:0,PP:0}],
+      ["Regular or semi-regular, but symptoms started after stopping contraception.",             {IR:0,INF:0,ADR:0,PP:3}],
+      ["My cycle is somewhat regular, but I still experience clear PCOS-type symptoms.",          {IR:0,INF:2,ADR:2,PP:1}],
+    ]},
+  { q: "Which physical symptoms are most present for you?",
+    sub: "Select all that resonate, even if mild",
+    opts: [
+      ["Belly weight gain, darkened skin at creases (neck, armpits), or skin tags.",             {IR:3,INF:0,ADR:0,PP:0}],
+      ["Gut issues, bloating, skin inflammation, joint pain, or autoimmune flares.",             {IR:0,INF:3,ADR:0,PP:0}],
+      ["Hair thinning on scalp, anxiety, heart palpitations, or feeling wired but exhausted.",   {IR:0,INF:0,ADR:3,PP:0}],
+      ["Symptoms came on strongly (or became dramatically worse) after stopping the pill.",       {IR:0,INF:0,ADR:0,PP:3}],
+    ]},
+  { q: "How does your body respond after eating carbohydrates or sugar?",
+    sub: "Think: pasta, bread, rice, juice, sweets",
+    opts: [
+      ["Energy crash, brain fog, and intense cravings within 1 to 2 hours.",                     {IR:3,INF:0,ADR:0,PP:0}],
+      ["Bloated, inflamed, or digestively uncomfortable.",                                        {IR:0,INF:3,ADR:0,PP:0}],
+      ["Anxious, jittery, or heart-racy even after a moderate portion.",                         {IR:1,INF:0,ADR:2,PP:0}],
+      ["No consistent or strong pattern after eating carbs.",                                     {IR:0,INF:0,ADR:0,PP:2}],
+    ]},
+  { q: "How would you honestly describe your stress and energy on a typical day?",
+    sub: "There is no right answer. This is diagnostic information.",
+    opts: [
+      ["Constant low-grade fatigue. Sluggish. Hard to get motivated even after a full night.",    {IR:3,INF:1,ADR:0,PP:0}],
+      ["Exhausted AND anxious at the same time. Too wired to rest, too tired to function.",      {IR:0,INF:0,ADR:3,PP:0}],
+      ["Fatigued alongside chronic symptoms: body aches, brain fog, or persistent gut issues.",   {IR:0,INF:3,ADR:0,PP:0}],
+      ["Energy is mostly fine unless my hormone symptoms actively flare.",                        {IR:0,INF:0,ADR:0,PP:2}],
+    ]},
+  { q: "Which skin or hair experiences apply to you?",
+    sub: "Select all that match, even mild versions",
+    opts: [
+      ["Acne on jaw or chin, scalp hair thinning, or persistent oily skin.",                     {IR:2,INF:1,ADR:1,PP:0}],
+      ["Eczema, psoriasis, chronic skin inflammation, hives, or rosacea.",                       {IR:0,INF:3,ADR:0,PP:0}],
+      ["Significant facial or body hair growth (hirsutism), or severe hormonal acne.",           {IR:1,INF:0,ADR:2,PP:0}],
+      ["These symptoms appeared (or became dramatically worse) after stopping the pill.",         {IR:0,INF:0,ADR:0,PP:3}],
+    ]},
+  { q: "What is your honest experience with your weight?",
+    sub: "Describe what actually happens in your body. Not what you think should happen.",
+    opts: [
+      ["I gain weight easily, especially belly fat, even when eating carefully.",                 {IR:3,INF:0,ADR:0,PP:0}],
+      ["Weight fluctuates more with bloating and inflammation than with actual fat gain.",        {IR:0,INF:2,ADR:0,PP:0}],
+      ["Stress belly: weight sits mostly at my midsection and I am generally fine elsewhere.",   {IR:0,INF:0,ADR:3,PP:0}],
+      ["My weight is relatively stable. My symptoms feel hormonal, not metabolic.",              {IR:0,INF:0,ADR:0,PP:2}],
+    ]},
+  { q: "How would you describe your sleep quality?",
+    sub: "Think about the pattern over the past few months",
+    opts: [
+      ["I sleep enough hours but consistently wake up unrefreshed and sluggish.",                {IR:2,INF:1,ADR:0,PP:0}],
+      ["Racing thoughts at night, difficulty falling asleep, or easily startled awake.",         {IR:0,INF:0,ADR:3,PP:0}],
+      ["Poor sleep linked to pain, digestive discomfort, or inflammatory flares.",               {IR:0,INF:3,ADR:0,PP:0}],
+      ["Sleep issues started (or noticeably worsened) after stopping contraception.",            {IR:0,INF:0,ADR:0,PP:2}],
+    ]},
+  { q: "Which of these best describes your hormonal background?",
+    sub: "The backstory holds some of the most important diagnostic information",
+    opts: [
+      ["Symptoms started around puberty, or I have family history of diabetes or metabolic issues.", {IR:3,INF:0,ADR:0,PP:0}],
+      ["Symptoms started (or dramatically worsened) after stopping hormonal contraception.",         {IR:0,INF:0,ADR:0,PP:3}],
+      ["I have been told I have high DHEA-S or adrenal androgens specifically (not just testosterone).", {IR:0,INF:0,ADR:3,PP:0}],
+      ["Chronic illness, autoimmune conditions, or known food intolerances sit alongside my PCOS.",  {IR:0,INF:3,ADR:0,PP:0}],
+    ]},
+];
+
+/* ==========================================================
+   RESULTS (no em dashes, western testimonials, warm copy)
+   ==========================================================*/
+const RESULTS = {
+  IR:{
+    type:"Insulin-Resistant PCOS", subtitle:"Metabolic Root", emoji:"🔬",
+    bannerClass:"ir-banner", stepClass:"ir-sn",
+    prevalence:"The most common type. Affects approximately 70% of women with PCOS.",
+    headline:"Your hormones are being hijacked by insulin.",
+    science:"High circulating insulin signals your ovaries to overproduce testosterone. That testosterone stalls follicle development, blocks ovulation, and creates the pattern of symptoms you have been living with. This is not a willpower problem. It is biochemistry. And it responds reliably to the right type-specific interventions.",
+    mistakes:[
+      "Counting calories instead of managing carbohydrate quality. A 100-calorie rice cake raises insulin more than 300 calories of avocado.",
+      "Eating low-fat, high-carb foods labelled as healthy. These cause the exact glucose and insulin spikes that drive androgen excess in your body.",
+      "Starting intense cardio before addressing insulin resistance. This adds cortisol load and makes the insulin environment worse, not better.",
+    ],
+    steps:[
+      {title:"Carbohydrate quality, not quantity",    body:"Adopt a low-glycaemic Mediterranean pattern. Front-load your largest meal in the morning. Always pair carbs with protein and fat. The goal is not restriction. It is reducing the insulin demand your body has been under."},
+      {title:"Add myo-inositol at the 40:1 ratio",    body:"4g myo-inositol plus 100mg D-chiro-inositol daily. This is the most evidence-backed supplement for insulin-resistant PCOS, comparable to metformin for restoring ovulation and without the GI side effects. Allow 3 to 6 months."},
+      {title:"Build muscle before adding cardio",     body:"Resistance training (squats, deadlifts, rows) 2 to 3 times per week. Muscle acts as a glucose sponge. Each strength session improves insulin sensitivity for 24 to 72 hours. This is your highest-ROI physical intervention."},
+    ],
+    ctaHook:"You just identified the root cause that most doctors never properly test for.",
+    ctaBody:"The 3 steps above will begin shifting your biochemistry. They are the first 15 minutes of a 12-week system designed specifically for <strong>Insulin-Resistant PCOS</strong>.",
+    ctaConsequence:"Most women with this type spend 2 to 3 more years managing symptoms while the root cause compounds silently. Insulin resistance does not plateau. It progresses. The window to address it at the hormonal level, not just the symptom level, is now.",
+    ctaBtnText:"Start My Insulin Reset Plan",
+    protocol:[
+      "The complete 12-week Insulin-Resistant PCOS hormone reset protocol",
+      "Your exact supplement stack: what to take, when, and how much",
+      "The chrononutrition meal timing plan that fixes insulin at the root",
+      "The blood test panel to hand your doctor (fasting insulin, HOMA-IR, full panel)",
+      "The ovulation tracking system that works for long, irregular cycles",
+      "67 references from peer-reviewed 2025 clinical research",
+    ],
+    proofQuote:"My fasting insulin dropped from 24 to 7 in four months. First confirmed ovulation in over a year. I cannot believe how different I feel.",
+    proofName:"Emily R., Austin, Texas",
+    urgency:"Introductory pricing available this week only",
+  },
+  INF:{
+    type:"Inflammatory PCOS", subtitle:"Immune Root", emoji:"🔥",
+    bannerClass:"inf-banner", stepClass:"inf-sn",
+    prevalence:"Frequently misdiagnosed. Affects approximately 15 to 20% of women with PCOS.",
+    headline:"Your immune system is driving your hormone disruption.",
+    science:"Chronic low-grade inflammation triggers your ovaries to produce excess androgens, even when insulin levels look normal on a standard blood test. This is why standard PCOS management often fails women with your type. Most panels do not test CRP, do not assess gut permeability, and do not connect the immune-to-hormonal loop that is driving your symptoms.",
+    mistakes:[
+      "Focusing on weight loss as the primary goal when inflammation is the root. Caloric restriction can actually increase inflammatory markers and worsen your hormonal environment.",
+      "High-intensity training. It adds significant inflammatory load to a system already in chronic low-grade activation.",
+      "Taking generic probiotic supplements without addressing the specific gut dysbiosis and dietary triggers maintaining your inflammatory baseline.",
+    ],
+    steps:[
+      {title:"Gut restoration as your primary protocol", body:"Remove the top inflammatory food triggers for 4 weeks: refined seed oils, ultra-processed foods, added sugars. Add daily fermented foods (kefir, kimchi, sauerkraut). Aim for 25 to 35g of fibre from diverse sources. Gut diversity is your anti-inflammatory engine."},
+      {title:"Therapeutic anti-inflammatory supplements",  body:"Omega-3 EPA plus DHA at 3g daily from a third-party tested source. Spearmint tea twice daily: randomised trials show a 12 to 15% reduction in testosterone through SHBG stimulation. These two target the inflammatory-androgen pathway directly."},
+      {title:"Replace HIIT with muscle and gentle movement", body:"Swap high-intensity training for resistance training 2 to 3 times per week, plus low-inflammatory cardio: swimming, cycling, or walking. You still need to move. You simply need to stop adding inflammation to inflammation."},
+    ],
+    ctaHook:"You just identified the type of PCOS that is most likely to go undiagnosed for years.",
+    ctaBody:"Inflammatory PCOS is consistently under-tested and under-treated in standard clinical settings. The 3 steps above address the immune root. The complete protocol maps the full 12-week gut-hormone restoration plan for <strong>Inflammatory PCOS</strong>.",
+    ctaConsequence:"Chronic low-grade inflammation does not resolve on its own. Without addressing the gut-hormone connection specifically, the androgen excess continues regardless of diet, exercise, or willpower. The longer the inflammatory baseline persists, the harder cycle restoration becomes.",
+    ctaBtnText:"Start My Inflammation Reset Plan",
+    protocol:[
+      "The complete 12-week Inflammatory PCOS gut-hormone restoration protocol",
+      "Anti-inflammatory nutrition framework specific to your type",
+      "The supplement stack for inflammatory PCOS with evidence grades for each",
+      "The blood panel that catches inflammatory PCOS that standard tests miss",
+      "Ovulation tracking system designed for irregular, inflammation-disrupted cycles",
+      "67 references from peer-reviewed 2025 clinical research",
+    ],
+    proofQuote:"Finally understood why the standard advice was making everything worse. First regular cycle in almost two years. The anti-inflammatory protocol changed everything.",
+    proofName:"Charlotte B., London, United Kingdom",
+    urgency:"Introductory pricing available this week only",
+  },
+  ADR:{
+    type:"Adrenal PCOS", subtitle:"Stress Root", emoji:"⚡",
+    bannerClass:"adr-banner", stepClass:"adr-sn",
+    prevalence:"Frequently missed. Affects approximately 10 to 15% of women with PCOS.",
+    headline:"Your stress system is shutting down your reproductive system.",
+    science:"Your adrenal glands, not your ovaries, are the primary source of androgen excess. Elevated DHEA-S from chronic HPA axis activation signals danger to your brain. In response, it suppresses LH and FSH: the exact hormones needed to trigger ovulation. More exercise, more restriction, and more pushing make this pattern dramatically worse, not better.",
+    mistakes:[
+      "Adding more intense exercise. High-intensity training spikes cortisol, which directly increases adrenal androgen production. For your type, more gym time is making things worse.",
+      "Skipping breakfast or aggressive fasting. Perceived starvation is a biological threat signal that elevates cortisol further and deepens the adrenal-hormonal disruption.",
+      "Caffeine on an empty stomach. This amplifies the cortisol awakening response and keeps your stress system activated for hours into the day.",
+    ],
+    steps:[
+      {title:"Stop high-intensity exercise immediately", body:"This is non-negotiable for adrenal PCOS. Replace all HIIT with yin yoga, slow walking, restorative Pilates, or Tai Chi. These activate the parasympathetic nervous system and lower DHEA-S directly. The research is unambiguous. Do less. Heal more."},
+      {title:"Eat within 60 minutes of waking",         body:"A protein and fat breakfast immediately after waking supports the cortisol awakening response. It prevents the adrenal cascade that an empty morning creates. Minimum 30g protein. Hold the morning caffeine for 4 weeks."},
+      {title:"Evening nervous system protocol",          body:"Magnesium glycinate 400mg before bed (calms HPA axis overactivation). Ashwagandha 300 to 600mg (clinically shown to reduce cortisol). Extended exhale breathing: 4 counts in, 8 counts out, for 5 minutes. This signals physiological safety to your reproductive system."},
+    ],
+    ctaHook:"Everything mainstream wellness tells women with PCOS to do is the opposite of what your body needs.",
+    ctaBody:"For Adrenal PCOS, the path is deintensification, not optimisation. The 3 steps above are the counterintuitive starting point. The complete protocol maps the full 12-week nervous system reset for <strong>Adrenal PCOS</strong>, including exactly what to replace HIIT with and why.",
+    ctaConsequence:"Women with adrenal PCOS who keep pushing harder typically see their symptoms worsen progressively. The cortisol-androgen loop compounds with every intense workout, every skipped meal, and every early morning caffeine hit. The window to reverse this before it becomes a longer-term hormonal pattern is now.",
+    ctaBtnText:"Start My Stress Reset Plan",
+    protocol:[
+      "The complete 12-week Adrenal PCOS HPA axis reset protocol",
+      "The counterintuitive exercise framework specific to your type",
+      "Morning and evening cortisol management protocols with exact timing",
+      "The supplement stack for adrenal PCOS: adaptogenic and targeted",
+      "Ovulation tracking for stress-disrupted, irregular cycles",
+      "67 references from peer-reviewed 2025 clinical research",
+    ],
+    proofQuote:"I stopped the HIIT as instructed, felt certain it was wrong, then had my first confirmed ovulation in 16 months just 8 weeks later. Still cannot fully believe it.",
+    proofName:"Jessica T., Toronto, Canada",
+    urgency:"Introductory pricing available this week only",
+  },
+  PP:{
+    type:"Post-Pill PCOS", subtitle:"Recalibration Root", emoji:"🌱",
+    bannerClass:"pp-banner", stepClass:"pp-sn",
+    prevalence:"More common than recognised. Affects approximately 5 to 10% of women post-contraception.",
+    headline:"Your hormones are recalibrating and they need the right support.",
+    science:"Oral contraceptives suppress your natural hormone cycle for the duration of use. When you stop, your body must restart its own hormonal communication from near-zero. For some women this process reveals pre-existing PCOS. For others it temporarily creates PCOS-like patterns. Either way, this resolves with targeted support in the right timeframe.",
+    mistakes:[
+      "Going back on the pill to manage the symptoms. This suppresses the recalibration process and delays real hormonal healing indefinitely. The pill is not a treatment for post-pill PCOS.",
+      "Expecting cycle restoration within a few weeks. The post-pill recalibration realistically takes 3 to 6 months with proper nutritional and supplemental support.",
+      "Taking generic women's multivitamins instead of addressing the specific nutrient depletions caused by years of hormonal contraception: zinc, B6, B12, folate, magnesium, vitamin D.",
+    ],
+    steps:[
+      {title:"Start myo-inositol immediately",         body:"4g myo-inositol plus 100mg D-chiro-inositol daily at the 40:1 ratio. This is critical for ovarian function recalibration during the post-pill transition. It is the single most evidence-backed supplement for this exact window. Begin from day one of stopping."},
+      {title:"Replenish the OCP nutrient depletions",  body:"Oral contraceptives deplete zinc, magnesium, B6, B12, folate, vitamin C, and vitamin D. These deficiencies directly impair hormonal signalling and cycle restoration. Targeted repletion, not a generic multivitamin, is the priority in this window."},
+      {title:"Track your cycle from day one",          body:"Use a multi-hormone monitor (not just LH strips) from the day you stop contraception. Building a baseline record of your natural hormone patterns from the very start gives you invaluable data, removes guesswork, and ensures you are tracking the right hormones for the fertile window."},
+    ],
+    ctaHook:"Your hormones can recalibrate fully. What you do in the first 3 months determines how fast.",
+    ctaBody:"You are in the most important window for post-pill recovery right now. The 3 steps above are the starting point. The complete protocol includes the full 12-week post-pill plan for <strong>Post-Pill PCOS</strong>, mapped specifically to this recalibration phase.",
+    ctaConsequence:"The post-pill window is time-sensitive. The nutritional depletions from OCP use begin affecting hormonal signalling within the first few weeks of stopping. Women who do not address this window often find their symptoms persist and are then told they have a more complex presentation than they actually do.",
+    ctaBtnText:"Start My Post-Pill Reset Plan",
+    protocol:[
+      "The complete 12-week Post-Pill PCOS recalibration protocol",
+      "The OCP nutrient depletion repletion stack with exact doses and timing",
+      "Multi-hormone tracking system for the post-pill transition period",
+      "The blood panel to establish your true hormonal baseline post-contraception",
+      "Cycle tracking system designed for recalibrating, irregular cycles",
+      "67 references from peer-reviewed 2025 clinical research",
+    ],
+    proofQuote:"Three months following the protocol exactly as written. First natural ovulation confirmed. I did not think it would work this quickly. Completely changed how I feel about my body.",
+    proofName:"Lauren H., Sydney, Australia",
+    urgency:"Introductory pricing available this week only",
+  },
+};
+
+/* ==========================================================
+   HELPERS
+   ==========================================================*/
+const show = id => document.getElementById(id).classList.remove('hidden');
+const hide = id => document.getElementById(id).classList.add('hidden');
+
+function shake(id, msg){
+  const el = document.getElementById(id);
+  el.style.borderColor='#e05a7a';
+  el.placeholder=msg;
+  setTimeout(()=>{ el.style.borderColor=''; el.placeholder = id==='nameInput'?'Your first name':'Your email address'; },2000);
+}
+
+/* ==========================================================
+   FLOW
+   ==========================================================*/
+function startQuiz(){
+  const name  = document.getElementById('nameInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  if(!name)              return shake('nameInput','Please enter your name');
+  if(!email||!email.includes('@')) return shake('emailInput','Please enter a valid email');
+  userName=name; userEmail=email;
+  localStorage.setItem('pcos_name',name); localStorage.setItem('pcos_email',email);
+  scores={IR:0,INF:0,ADR:0,PP:0}; qIndex=0; selectedMap.clear();
+  hide('landingScreen'); show('quizScreen'); renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[qIndex];
+  document.getElementById('qCount').textContent = `${qIndex+1} / ${QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width = `${(qIndex/QUESTIONS.length)*100}%`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qSub').textContent  = q.sub;
+
+  const box = document.getElementById('optionsBox');
+  box.innerHTML='';
+  selectedMap.clear();
+
+  const btn = document.getElementById('continueBtn');
+  btn.classList.remove('visible'); btn.textContent='Continue';
+
+  q.opts.forEach((o,i)=>{
+    const div=document.createElement('div');
+    div.className='option';
+    div.innerHTML=`<span class="opt-text">${o[0]}</span><span class="opt-check" id="chk${i}"></span>`;
+    div.style.animation=`rise .35s ${i*.07}s ease both`;
+    div.onclick=()=>toggleOption(i,o[1],div);
+    box.appendChild(div);
+  });
+}
+
+function toggleOption(idx,weights,el){
+  if(selectedMap.has(idx)){
+    selectedMap.delete(idx);
+    el.classList.remove('selected');
+    el.querySelector('.opt-check').textContent='';
+  } else {
+    selectedMap.set(idx,weights);
+    el.classList.add('selected');
+    el.querySelector('.opt-check').textContent='✓';
+  }
+  const btn=document.getElementById('continueBtn');
+  if(selectedMap.size>0){
+    btn.classList.add('visible');
+    btn.textContent = selectedMap.size===1 ? 'Continue' : `Continue (${selectedMap.size} selected)`;
+  } else {
+    btn.classList.remove('visible');
+  }
+}
+
+function advanceQ(){
+  selectedMap.forEach(weights=>{
+    Object.keys(weights).forEach(k=>{ scores[k]+=weights[k]; });
+  });
+  qIndex++;
+  selectedMap.clear();
+
+  const card=document.getElementById('quizScreen');
+  card.style.opacity='0'; card.style.transform='translateY(-8px)';
+  setTimeout(()=>{
+    if(qIndex<QUESTIONS.length){ renderQuestion(); }
+    else { showAnalysis(); return; }
+    card.style.transition='none';
+    card.style.opacity='1'; card.style.transform='translateY(0)';
+    requestAnimationFrame(()=>{ card.style.transition='opacity .3s,transform .3s'; });
+  },200);
+}
+
+function showAnalysis(){
+  hide('quizScreen'); show('analysisScreen');
+  setTimeout(showResult, 3400);
+}
+
+async function showResult(){
+  hide('analysisScreen');
+
+  const type=Object.keys(scores).reduce((a,b)=>scores[a]>=scores[b]?a:b);
+  const R=RESULTS[type];
+
+  localStorage.setItem('pcos_type',R.type);
+  localStorage.setItem('pcos_type_key',type);
+
+  // Fire email subscription (non-blocking)
+  subscribeToList(userName, userEmail, type);
+
+  // Banner
+  const banner=document.getElementById('resultBanner');
+  banner.className=`result-banner ${R.bannerClass}`;
+  document.getElementById('resultBadge').textContent=`${R.emoji}  ${R.subtitle}`;
+  document.getElementById('resultTitle').textContent=R.type;
+  document.getElementById('resultPrevalence').textContent=R.prevalence;
+
+  // Science
+  document.getElementById('resultHeadline').textContent=R.headline;
+  document.getElementById('resultScience').textContent=R.science;
+
+  // Mistakes
+  const mBox=document.getElementById('resultMistakes'); mBox.innerHTML='';
+  R.mistakes.forEach((m,i)=>{
+    mBox.innerHTML+=`<div class="mistake-item"><span class="mistake-num">${i+1}.</span><span class="mistake-text">${m}</span></div>`;
+  });
+
+  // Steps
+  const sBox=document.getElementById('resultSteps'); sBox.innerHTML='';
+  R.steps.forEach((s,i)=>{
+    sBox.innerHTML+=`<div class="step-card"><div class="step-num ${R.stepClass}">${i+1}</div><div><div class="step-title">${s.title}</div><div class="step-body">${s.body}</div></div></div>`;
+  });
+
+  // CTA
+  document.getElementById('ctaHook').textContent=`${userName}, ${R.ctaHook}`;
+  document.getElementById('ctaBody').innerHTML=R.ctaBody;
+  document.getElementById('ctaConsequence').textContent=R.ctaConsequence;
+
+  const pBox=document.getElementById('protocolList'); pBox.innerHTML='';
+  R.protocol.forEach(item=>{ pBox.innerHTML+=`<li><span class="check">&#10003;</span>${item}</li>`; });
+
+  document.getElementById('proofQuote').textContent=`"${R.proofQuote}"`;
+  document.getElementById('proofName').textContent=R.proofName;
+  document.getElementById('ctaBtnText').textContent=R.ctaBtnText;
+
+  // Urgency: next Friday's date
+  const fri=new Date(); fri.setDate(fri.getDate()+((12-fri.getDay())%7||7));
+  document.getElementById('urgencyText').textContent=
+    `${R.urgency}. Offer expires ${fri.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`;
+
+  show('resultScreen');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToProduct(){
+  window.open(CFG.productUrl,'_blank');
+}
+
+/* ==========================================================
+   PDF REPORT (Page 1: Overview + Science. Page 2: Type Reset Plan. Page 3: CTA)
+   ==========================================================*/
+function downloadPDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF();
+  const typeKey=localStorage.getItem('pcos_type_key')||'IR';
+  const R=RESULTS[typeKey];
+  const name=localStorage.getItem('pcos_name')||'You';
+
+  // Colour palette
+  const plum=[61,31,58]; const rose=[193,123,138]; const gold=[196,154,69];
+  const muted=[120,100,110]; const white=[255,255,255];
+  const typeColors={IR:[196,114,74],INF:[122,154,94],ADR:[193,123,138],PP:[155,123,181]};
+  const typeLight={IR:[252,233,222],INF:[238,245,232],ADR:[249,238,242],PP:[243,238,249]};
+  const tc=typeColors[typeKey]; const tl=typeLight[typeKey];
+
+  const W=210, M=14, CW=W-M*2;
+  let y=0;
+
+  /* ---- PAGE 1: COVER + SCIENCE ---- */
+  // Header band
+  doc.setFillColor(...plum); doc.rect(0,0,W,42,'F');
+  doc.setTextColor(...white);
+  doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text('THE PCOS PLAYBOOK  |  PERSONALISED ROOT CAUSE REPORT',M,13);
+  doc.setFontSize(20); doc.setFont('helvetica','bold');
+  doc.text('Your PCOS Assessment',M,27);
+  doc.setFontSize(9); doc.setFont('helvetica','normal');
+  doc.text(`Prepared for ${name}  |  ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,M,37);
+
+  y=52;
+
+  // Type identification banner
+  doc.setFillColor(...tc);
+  doc.roundedRect(M,y,CW,28,5,5,'F');
+  doc.setTextColor(...white);
+  doc.setFontSize(7); doc.setFont('helvetica','bold');
+  doc.text('YOUR PCOS TYPE',M+8,y+8);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text(R.type,M+8,y+20);
+  doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text(R.prevalence,M+8,y+27);
+  y+=36;
+
+  // Headline
+  doc.setTextColor(...plum);
+  doc.setFontSize(13); doc.setFont('helvetica','bolditalic');
+  const hlLines=doc.splitTextToSize(R.headline,CW);
+  doc.text(hlLines,M,y); y+=hlLines.length*7+5;
+
+  // Science text
+  doc.setTextColor(...muted); doc.setFontSize(9.5); doc.setFont('helvetica','normal');
+  const sciLines=doc.splitTextToSize(R.science,CW);
+  doc.text(sciLines,M,y); y+=sciLines.length*5+10;
+
+  // Mistakes section
+  doc.setTextColor(...plum); doc.setFontSize(11); doc.setFont('helvetica','bold');
+  doc.text('3 Common Mistakes Women With This Type Make',M,y); y+=8;
+
+  R.mistakes.forEach((m,i)=>{
+    const mLines=doc.splitTextToSize(`${i+1}.  ${m}`,CW-10);
+    const h=mLines.length*5+10;
+    if(y+h>270){doc.addPage();y=20;}
+    doc.setFillColor(...tl);
+    doc.roundedRect(M,y-4,CW,h,3,3,'F');
+    doc.setFillColor(...gold); doc.circle(M+6,y+h/2-4,3,'F');
+    doc.setTextColor(...muted); doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.text(mLines,M+12,y+1);
+    y+=h+8;
+  });
+
+  /* ---- PAGE 2: TYPE-SPECIFIC RESET PLAN ---- */
+  doc.addPage(); y=0;
+
+  // Full-width type header for page 2
+  doc.setFillColor(...tc); doc.rect(0,0,W,50,'F');
+  doc.setFillColor(255,255,255,.15);
+  doc.circle(W-20,25,60,'F'); // decorative circle (clipped by page edge)
+  doc.setTextColor(...white);
+  doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.text('YOUR TYPE-SPECIFIC RESET PLAN',M,14);
+  doc.setFontSize(20); doc.setFont('helvetica','bold');
+  doc.text(R.type,M,30);
+  doc.setFontSize(10); doc.setFont('helvetica','italic');
+  doc.text('Evidence-based. Specific to your root cause.',M,42);
+  y=62;
+
+  // Section header
+  doc.setTextColor(...plum); doc.setFontSize(12); doc.setFont('helvetica','bold');
+  doc.text('Your 3-Step Hormone Reset',M,y); y+=10;
+
+  R.steps.forEach((s,i)=>{
+    const bLines=doc.splitTextToSize(s.body,CW-30);
+    const h=bLines.length*5.5+22;
+    if(y+h>270){doc.addPage();y=20;}
+
+    // Step card background
+    doc.setFillColor(...tl);
+    doc.roundedRect(M,y-2,CW,h,4,4,'F');
+
+    // Numbered circle
+    doc.setFillColor(...tc);
+    doc.circle(M+11,y+10,9,'F');
+    doc.setTextColor(...white);
+    doc.setFontSize(12); doc.setFont('helvetica','bold');
+    doc.text(`${i+1}`,M+(i<1?9.5:8.8),y+14);
+
+    // Step title
+    doc.setTextColor(...plum);
+    doc.setFontSize(11); doc.setFont('helvetica','bold');
+    doc.text(s.title,M+25,y+10);
+
+    // Step body
+    doc.setTextColor(...muted);
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.text(bLines,M+25,y+18);
+    y+=h+10;
+  });
+
+  // Quick-reference checklist box
+  if(y+40>270){doc.addPage();y=20;}
+  doc.setFillColor(...plum);
+  doc.roundedRect(M,y,CW,36,4,4,'F');
+  doc.setTextColor(...gold);
+  doc.setFontSize(9); doc.setFont('helvetica','bold');
+  doc.text('QUICK-REFERENCE: START THESE TODAY',M+8,y+10);
+  doc.setTextColor(...white); doc.setFontSize(8.5); doc.setFont('helvetica','normal');
+  R.steps.forEach((s,i)=>{
+    doc.text(`${['01','02','03'][i]}  ${s.title}`,M+8,y+18+i*6);
+  });
+
+  /* ---- PAGE 3: CTA ---- */
+  doc.addPage(); y=0;
+
+  // Dark header
+  doc.setFillColor(...plum); doc.rect(0,0,W,38,'F');
+  doc.setTextColor(...gold); doc.setFontSize(9); doc.setFont('helvetica','bold');
+  doc.text('THE NEXT STEP',M,15);
+  doc.setTextColor(...white); doc.setFontSize(18); doc.setFont('helvetica','bold');
+  doc.text('Ready for the complete system?',M,30);
+  y=50;
+
+  // Bridge text
+  doc.setTextColor(...plum); doc.setFontSize(12); doc.setFont('helvetica','bolditalic');
+  const bridgeLines=doc.splitTextToSize(`${name}, ${R.ctaHook}`,CW);
+  doc.text(bridgeLines,M,y); y+=bridgeLines.length*7+6;
+
+  doc.setTextColor(...muted); doc.setFontSize(9.5); doc.setFont('helvetica','normal');
+  const bodyLines=doc.splitTextToSize(R.ctaConsequence,CW);
+  doc.text(bodyLines,M,y); y+=bodyLines.length*5.5+12;
+
+  // What's inside
+  doc.setTextColor(...plum); doc.setFontSize(11); doc.setFont('helvetica','bold');
+  doc.text('The PCOS Protocol includes:',M,y); y+=9;
+
+  R.protocol.forEach(item=>{
+    const iLines=doc.splitTextToSize(item,CW-14);
+    if(y+iLines.length*5>250){doc.addPage();y=20;}
+    doc.setFillColor(...tc); doc.circle(M+4,y+1.5,2.5,'F');
+    doc.setTextColor(...muted); doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.text(iLines,M+10,y+3);
+    y+=iLines.length*5+5;
+  });
+  y+=4;
+
+  // Testimonial
+  if(y+28>265){doc.addPage();y=20;}
+  doc.setFillColor(...tl);
+  doc.roundedRect(M,y,CW,28,4,4,'F');
+  doc.setFillColor(...tc); doc.rect(M,y,4,28,'F');
+  const qLines=doc.splitTextToSize(`"${R.proofQuote}"`,CW-16);
+  doc.setTextColor(...plum); doc.setFontSize(9); doc.setFont('helvetica','italic');
+  doc.text(qLines,M+10,y+8);
+  doc.setTextColor(...muted); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.text(R.proofName,M+10,y+8+qLines.length*5+2);
+  y+=34;
+
+  // Final CTA band
+  doc.setFillColor(...rose); doc.roundedRect(M,y,CW,40,5,5,'F');
+  doc.setTextColor(...white);
+  doc.setFontSize(14); doc.setFont('helvetica','bold');
+  doc.text(R.ctaBtnText,M+8,y+14);
+  doc.setFontSize(9); doc.setFont('helvetica','normal');
+  doc.text('Get instant access at:',M+8,y+23);
+  doc.setFont('helvetica','bold');
+  doc.text(CFG.productUrl,M+8,y+31);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8);
+  doc.text('30-day satisfaction guarantee  |  Evidence-based  |  Type-specific',M+8,y+38);
+
+  doc.save(`PCOS_Report_${name.replace(/\s+/g,'_')}.pdf`);
+}
+</script>
+</body>
+</html>
